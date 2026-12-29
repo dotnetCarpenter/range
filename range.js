@@ -17,12 +17,12 @@ function *range (start=0, stop, step=1) {
 	if (stop == null)
 		stop = start, start = 0
 
-	// calculate number of steps (a negative number)
-	let stepsLeft = Math.floor ((start - stop) / step)
+	// calculate number of steps
+	let stepsLeft = Math.ceil ((stop - start) / step)
 	// if there are any steps
-	if (stepsLeft < 0) {
+	if (0 < stepsLeft) {
 		// yield for each step until reaching 0
-		while (stepsLeft++ !== 0) {
+		while (stepsLeft-- !== 0) {
 			yield start
 			start += step
 		}
