@@ -24,7 +24,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Run tests on Node.js ${{ matrix.node-version }}
-        run: node --test
+        run: node --test --test-concurrency=$(rg --count-matches processor /proc/cpuinfo)
 
   test-bun:
     name: Bun is a fast JavaScript runtime & toolkit. All in one.
@@ -50,4 +50,4 @@ jobs:
           deno-version: latest
 
       - name: Run tests on deno
-        run: deno test
+        run: DENO_JOBS=$(rg --count-matches processor /proc/cpuinfo) deno test
