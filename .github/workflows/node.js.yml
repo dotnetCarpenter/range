@@ -24,7 +24,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Run tests on Node.js ${{ matrix.node-version }}
-        run: node --test --test-concurrency=$(rg --count-matches processor /proc/cpuinfo)
+        run: node --test --test-concurrency=$(node -r 'node:os' -e 'console.log(os.availableParallelism())')
 
   test-bun:
     name: Bun is a fast JavaScript runtime & toolkit. All in one.
@@ -37,7 +37,7 @@ jobs:
           bun-version: latest
 
       - name: Run tests on bun
-        run: bun test
+        run: bun test --parallel
 
   test-deno:
     name: Deno - Faster than Node; more stable than Bun.
@@ -50,4 +50,4 @@ jobs:
           deno-version: latest
 
       - name: Run tests on deno
-        run: DENO_JOBS=$(rg --count-matches processor /proc/cpuinfo) deno test
+        run: DENO_JOBS=$(echo 'import {availableParallelism} from "node:os";console.log(availableParallelism())' | deno run -) deno test
