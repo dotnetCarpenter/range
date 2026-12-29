@@ -13,16 +13,15 @@ export default range
  * @returns {IteratorObject<number, any, any>}
  */
 function *range (start=0, stop, step=1) {
-	if (step === 0) throw new TypeError ("step must not be zero")
-	if (stop == null)
-		stop = start, start = 0
+	if (0 === step)   throw new TypeError ("step must not be zero")
+	if (null == stop) stop = start, start = 0
 
 	// calculate number of steps
 	let stepsLeft = Math.ceil ((stop - start) / step)
 	// if there are any steps
 	if (0 < stepsLeft) {
 		// yield for each step until reaching 0
-		while (stepsLeft-- !== 0) {
+		while (0 !== stepsLeft--) {
 			yield start
 			start += step
 		}
